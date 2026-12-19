@@ -1,0 +1,97 @@
+// CardLens measures for Power BI.
+// Fastest way in: Power BI Desktop -> DAX query view (left bar) -> paste this whole file -> Run.
+// Then click "Update model: Add new measures" above the editor. All measures land on fact_card.
+// The revenue total is called "Total Revenue" because a measure cannot share a name with the revenue column.
+// (Or create them one by one with Modeling -> New measure, copying the part after "MEASURE fact_card[...] =".)
+
+DEFINE
+    // ---------- totals
+    MEASURE fact_card[Total Revenue] = SUM ( fact_card[revenue] )
+    MEASURE fact_card[Customer Spend] = SUM ( fact_card[total_trans_amt] )
+    MEASURE fact_card[Interest Earned] = SUM ( fact_card[interest_earned] )
+    MEASURE fact_card[Annual Fees] = SUM ( fact_card[annual_fees] )
+    MEASURE fact_card[Bank Income] = SUM ( fact_card[bank_income] )
+    MEASURE fact_card[Cards] = COUNTROWS ( fact_card )
+    MEASURE fact_card[Transactions] = SUM ( fact_card[total_trans_count] )
+    MEASURE fact_card[Acquisition Cost] = SUM ( fact_card[customer_acq_cost] )
+
+    // ---------- rates and averages
+    MEASURE fact_card[Activation Rate] = AVERAGE ( fact_card[activation_30_days] )
+    MEASURE fact_card[Delinquency Rate] = AVERAGE ( fact_card[delinquent_acc] )
+    MEASURE fact_card[Delinquent Accounts] = SUM ( fact_card[delinquent_acc] )
+    MEASURE fact_card[Avg Utilisation] = AVERAGE ( fact_card[avg_utilization_ratio] )
+    MEASURE fact_card[Avg Credit Limit] = AVERAGE ( fact_card[credit_limit] )
+    MEASURE fact_card[Avg Satisfaction] = AVERAGEX ( fact_card, RELATED ( dim_customer[satisfaction] ) )
+    MEASURE fact_card[Avg Income] = AVERAGEX ( fact_card, RELATED ( dim_customer[income] ) )
+    MEASURE fact_card[Revenue per Card] = DIVIDE ( [Total Revenue], [Cards] )
+    MEASURE fact_card[Bank Income per Card] = DIVIDE ( [Bank Income], [Cards] )
+    MEASURE fact_card[Avg Transaction Value] = DIVIDE ( [Customer Spend], [Transactions] )
+
+    // ---------- shares
+    MEASURE fact_card[Revenue Share] =
+        DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED () ) )
+    MEASURE fact_card[Online Spend Share] =
+        DIVIDE ( CALCULATE ( [Customer Spend], fact_card[payment_method] = "Online" ), [Customer Spend] )
+    MEASURE fact_card[Top 5 States Share] =
+        VAR top5 = TOPN ( 5, ALLSELECTED ( dim_customer[state] ), [Total Revenue] )
+        RETURN DIVIDE ( CALCULATE ( [Total Revenue], top5 ), CALCULATE ( [Total Revenue], ALLSELECTED ( dim_customer[state] ) ) )
+    MEASURE fact_card[State Rank] =
+        IF ( HASONEVALUE ( dim_customer[state] ), RANKX ( ALLSELECTED ( dim_customer[state] ), [Total Revenue] ) )
+
+    // ---------- week over week (latest week in the current filter vs the one before)
+    MEASURE fact_card[Latest Week] = MAX ( dim_week[week_num] )
+    MEASURE fact_card[Revenue Latest Week] =
+        VAR w = [Latest Week]
+        RETURN CALCULATE ( [Total Revenue], REMOVEFILTERS ( dim_week ), dim_week[week_num] = w )
+    MEASURE fact_card[Revenue Prev Week] =
+        VAR w = [Latest Week]
+        RETURN CALCULATE ( [Total Revenue], REMOVEFILTERS ( dim_week ), dim_week[week_num] = w - 1 )
+    MEASURE fact_card[Revenue WoW %] =
+        DIVIDE ( [Revenue Latest Week] - [Revenue Prev Week], [Revenue Prev Week] )
+    MEASURE fact_card[Spend WoW %] =
+        VAR w = [Latest Week]
+        VAR cur = CALCULATE ( [Customer Spend], REMOVEFILTERS ( dim_week ), dim_week[week_num] = w )
+        VAR prev = CALCULATE ( [Customer Spend], REMOVEFILTERS ( dim_week ), dim_week[week_num] = w - 1 )
+        RETURN DIVIDE ( cur - prev, prev )
+    MEASURE fact_card[Interest WoW %] =
+        VAR w = [Latest Week]
+        VAR cur = CALCULATE ( [Interest Earned], REMOVEFILTERS ( dim_week ), dim_week[week_num] = w )
+        VAR prev = CALCULATE ( [Interest Earned], REMOVEFILTERS ( dim_week ), dim_week[week_num] = w - 1 )
+        RETURN DIVIDE ( cur - prev, prev )
+    MEASURE fact_card[WoW Label] =
+        VAR p = [Revenue WoW %]
+        RETURN IF ( ISBLANK ( p ), "", IF ( p >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( p ), "0.0%" ) & " vs prev. week" )
+    MEASURE fact_card[WoW Colour] = IF ( [Revenue WoW %] >= 0, "#3FD17A", "#FF8A7A" )
+
+    // ---------- trend helpers
+    MEASURE fact_card[Revenue 4-Week Avg] =
+        VAR w = MAX ( dim_week[week_num] )
+        RETURN
+            CALCULATE (
+                AVERAGEX ( VALUES ( dim_week[week_num] ), [Total Revenue] ),
+                REMOVEFILTERS ( dim_week ),
+                dim_week[week_num] > w - 4 && dim_week[week_num] <= w
+            )
+    MEASURE fact_card[Cumulative Revenue] =
+        VAR w = MAX ( dim_week[week_num] )
+        RETURN CALCULATE ( [Total Revenue], REMOVEFILTERS ( dim_week ), dim_week[week_num] <= w )
+
+    // ---------- opportunities
+    MEASURE fact_card[Upgrade Candidates] = SUM ( fact_card[upgrade_candidate] )
+    MEASURE fact_card[Cards Not Activated] =
+        CALCULATE ( [Cards], fact_card[activation_30_days] = 0 )
+    MEASURE fact_card[Unrecovered Acquisition Cost] =
+        CALCULATE ( [Acquisition Cost], fact_card[activation_30_days] = 0 )
+
+    // ---------- titles that follow the filters
+    MEASURE fact_card[Title Overview] =
+        "Revenue $" & FORMAT ( [Total Revenue] / 1000000, "#,0.0" ) & "M from " & FORMAT ( [Cards], "#,0" ) & " cards"
+    MEASURE fact_card[Title Filter Note] =
+        VAR tiers = CONCATENATEX ( VALUES ( fact_card[card_category] ), fact_card[card_category], ", ", fact_card[card_category] )
+        RETURN IF ( ISFILTERED ( fact_card[card_category] ), "Card tier: " & tiers, "All card tiers" )
+
+EVALUATE
+    ROW (
+        "Revenue", [Total Revenue], "Cards", [Cards], "Activation", [Activation Rate],
+        "Delinquency", [Delinquency Rate], "Top 5 states", [Top 5 States Share], "Upgrade candidates", [Upgrade Candidates]
+    )
