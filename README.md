@@ -4,8 +4,6 @@ Credit card portfolio analytics for 10,293 cardholders across 53 weekly statemen
 cleans the raw data, finds where the revenue really comes from, tests what can and cannot be
 predicted, and gives the bank's teams a dashboard, a collections queue and a weekly report.
 
-**Live:** https://cardlens.twinstackstudio.com
-
 ![CardLens overview](./assets/cardlens-overview.png)
 
 ## What it does
@@ -67,6 +65,6 @@ Python · pandas · SQL · PostgreSQL (star schema) · statistics (hypothesis te
 
 ## Source code
 
-The source code is private. This repository shows what the project does and what it found. I'm happy to walk through the code and design in an interview.
+The code lives in a private repository. If you are hiring and want to see it, email me and I will walk you through the code on a call.
 
 © 2026 Wasil Nadeem. All rights reserved.
