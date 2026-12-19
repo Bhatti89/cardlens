@@ -1,0 +1,774 @@
+{
+  "headline": {
+    "cards": 10293,
+    "revenue": 56517011.0,
+    "bank_income": 10983990.0,
+    "trans_amt": 45533021.0,
+    "interest": 7982480.0,
+    "activation_rate": 0.5746,
+    "delinquency_rate": 0.0606,
+    "blue_revenue_share": 0.8349,
+    "top_expense": "Bills",
+    "top_expense_share": 0.2452,
+    "swipe_share": 0.6264,
+    "online_share": 0.0625,
+    "top5_state_share": 0.942,
+    "top_states": [
+      "TX",
+      "NY",
+      "CA",
+      "FL",
+      "NJ"
+    ],
+    "best_quarter": "Q4",
+    "best_quarter_share": 0.2565
+  },
+  "spend": {
+    "correlations": [
+      {
+        "feature": "income",
+        "spearman": 0.993,
+        "p": 0.0
+      },
+      {
+        "feature": "total_trans_count",
+        "spearman": 0.875,
+        "p": 0.0
+      },
+      {
+        "feature": "customer_acq_cost",
+        "spearman": 0.09,
+        "p": 6.39e-20
+      },
+      {
+        "feature": "dependent_count",
+        "spearman": 0.059,
+        "p": 2.4e-09
+      },
+      {
+        "feature": "credit_limit",
+        "spearman": 0.027,
+        "p": 0.00529
+      },
+      {
+        "feature": "avg_utilization_ratio",
+        "spearman": 0.021,
+        "p": 0.0321
+      },
+      {
+        "feature": "satisfaction",
+        "spearman": -0.012,
+        "p": 0.208
+      },
+      {
+        "feature": "age",
+        "spearman": 0.009,
+        "p": 0.37
+      }
+    ],
+    "income_elasticity": 0.731,
+    "income_r2": 0.924
+  },
+  "risk": {
+    "rate": 0.0606,
+    "accounts": 624,
+    "rate_by_tier": {
+      "Blue": 0.0605,
+      "Gold": 0.0622,
+      "Platinum": 0.0597,
+      "Silver": 0.0616
+    },
+    "tests": [
+      {
+        "feature": "payment_method",
+        "test": "chi-square",
+        "p": 0.01,
+        "min_rate": 0.0464,
+        "max_rate": 0.0724,
+        "significant": false
+      },
+      {
+        "feature": "age_group",
+        "test": "chi-square",
+        "p": 0.0402,
+        "min_rate": 0.0479,
+        "max_rate": 0.0669,
+        "significant": false
+      },
+      {
+        "feature": "job",
+        "test": "chi-square",
+        "p": 0.12,
+        "min_rate": 0.0527,
+        "max_rate": 0.0727,
+        "significant": false
+      },
+      {
+        "feature": "avg_utilization_ratio",
+        "test": "Mann-Whitney",
+        "p": 0.129,
+        "delinquent_median": 0.158,
+        "current_median": 0.177,
+        "significant": false
+      },
+      {
+        "feature": "credit_limit",
+        "test": "Mann-Whitney",
+        "p": 0.185,
+        "delinquent_median": 5079.0,
+        "current_median": 4523.0,
+        "significant": false
+      },
+      {
+        "feature": "education_level",
+        "test": "chi-square",
+        "p": 0.19,
+        "min_rate": 0.0537,
+        "max_rate": 0.0736,
+        "significant": false
+      },
+      {
+        "feature": "total_revolving_bal",
+        "test": "Mann-Whitney",
+        "p": 0.223,
+        "delinquent_median": 1210.0,
+        "current_median": 1283.0,
+        "significant": false
+      },
+      {
+        "feature": "house_owner",
+        "test": "chi-square",
+        "p": 0.338,
+        "min_rate": 0.0584,
+        "max_rate": 0.0631,
+        "significant": false
+      },
+      {
+        "feature": "marital_status",
+        "test": "chi-square",
+        "p": 0.351,
+        "min_rate": 0.0575,
+        "max_rate": 0.068,
+        "significant": false
+      },
+      {
+        "feature": "income_group",
+        "test": "chi-square",
+        "p": 0.387,
+        "min_rate": 0.0559,
+        "max_rate": 0.0637,
+        "significant": false
+      },
+      {
+        "feature": "state",
+        "test": "chi-square",
+        "p": 0.434,
+        "min_rate": 0.0169,
+        "max_rate": 0.1277,
+        "significant": false
+      },
+      {
+        "feature": "age",
+        "test": "Mann-Whitney",
+        "p": 0.481,
+        "delinquent_median": 47.0,
+        "current_median": 46.0,
+        "significant": false
+      },
+      {
+        "feature": "personal_loan",
+        "test": "chi-square",
+        "p": 0.529,
+        "min_rate": 0.06,
+        "max_rate": 0.0649,
+        "significant": false
+      },
+      {
+        "feature": "satisfaction",
+        "test": "Mann-Whitney",
+        "p": 0.584,
+        "delinquent_median": 3.0,
+        "current_median": 3.0,
+        "significant": false
+      },
+      {
+        "feature": "total_trans_amt",
+        "test": "Mann-Whitney",
+        "p": 0.694,
+        "delinquent_median": 3926.0,
+        "current_median": 3901.0,
+        "significant": false
+      },
+      {
+        "feature": "income",
+        "test": "Mann-Whitney",
+        "p": 0.695,
+        "delinquent_median": 45422.0,
+        "current_median": 44756.0,
+        "significant": false
+      },
+      {
+        "feature": "gender",
+        "test": "chi-square",
+        "p": 0.709,
+        "min_rate": 0.0598,
+        "max_rate": 0.0618,
+        "significant": false
+      },
+      {
+        "feature": "car_owner",
+        "test": "chi-square",
+        "p": 0.842,
+        "min_rate": 0.0599,
+        "max_rate": 0.0611,
+        "significant": false
+      },
+      {
+        "feature": "expense_type",
+        "test": "chi-square",
+        "p": 0.979,
+        "min_rate": 0.0581,
+        "max_rate": 0.0642,
+        "significant": false
+      },
+      {
+        "feature": "card_category",
+        "test": "chi-square",
+        "p": 0.999,
+        "min_rate": 0.0597,
+        "max_rate": 0.0622,
+        "significant": false
+      }
+    ],
+    "tests_significant": 0,
+    "tests_total": 20,
+    "model_auc": {
+      "Logistic regression": {
+        "mean": 0.499,
+        "std": 0.02
+      },
+      "Gradient boosting": {
+        "mean": 0.51,
+        "std": 0.022
+      }
+    },
+    "chance_auc_95": [
+      0.476,
+      0.511
+    ]
+  },
+  "segments": {
+    "k": 5,
+    "silhouette": {
+      "3": 0.287,
+      "4": 0.293,
+      "5": 0.302,
+      "6": 0.312,
+      "7": 0.317
+    },
+    "features": [
+      "total_trans_amt",
+      "total_trans_count",
+      "avg_utilization_ratio",
+      "credit_limit",
+      "total_revolving_bal",
+      "income"
+    ],
+    "segments": [
+      {
+        "id": 1,
+        "name": "Premium spenders",
+        "action": "Highest income and spend. Protect them and offer Gold/Platinum benefits.",
+        "customers": 1192,
+        "share": 0.1158,
+        "revenue_share": 0.312,
+        "avg_spend": 12321.0,
+        "avg_txns": 102.9,
+        "avg_util": 0.16,
+        "avg_limit": 15299.0,
+        "avg_balance": 1414.0,
+        "avg_income": 153929.0,
+        "avg_bank_income": 2474.0,
+        "activation": 0.5495,
+        "delinquency": 0.0587,
+        "satisfaction": 3.17,
+        "avg_age": 46.9,
+        "tiers": {
+          "Blue": 738,
+          "Silver": 255,
+          "Gold": 138,
+          "Platinum": 61
+        },
+        "top_expense": "Bills"
+      },
+      {
+        "id": 3,
+        "name": "Revolvers",
+        "action": "Carry a big balance on a small limit. Earn the most interest per dollar of limit; watch for stress.",
+        "customers": 2784,
+        "share": 0.2705,
+        "revenue_share": 0.2635,
+        "avg_spend": 4306.0,
+        "avg_txns": 72.4,
+        "avg_util": 0.603,
+        "avg_limit": 2800.0,
+        "avg_balance": 1612.0,
+        "avg_income": 60955.0,
+        "avg_bank_income": 1044.0,
+        "activation": 0.5517,
+        "delinquency": 0.0553,
+        "satisfaction": 3.19,
+        "avg_age": 46.0,
+        "tiers": {
+          "Blue": 2781,
+          "Silver": 2,
+          "Gold": 1
+        },
+        "top_expense": "Bills"
+      },
+      {
+        "id": 4,
+        "name": "Underused high limits",
+        "action": "Large limits, little balance. Reactivation offers or limit right-sizing frees capital.",
+        "customers": 2138,
+        "share": 0.2077,
+        "revenue_share": 0.1905,
+        "avg_spend": 4039.0,
+        "avg_txns": 68.8,
+        "avg_util": 0.1,
+        "avg_limit": 16352.0,
+        "avg_balance": 1101.0,
+        "avg_income": 53306.0,
+        "avg_bank_income": 996.0,
+        "activation": 0.5739,
+        "delinquency": 0.0608,
+        "satisfaction": 3.22,
+        "avg_age": 46.1,
+        "tiers": {
+          "Blue": 1819,
+          "Silver": 269,
+          "Gold": 45,
+          "Platinum": 5
+        },
+        "top_expense": "Bills"
+      },
+      {
+        "id": 0,
+        "name": "Pay-in-full small limits",
+        "action": "Spend steadily but clear the balance. Limit increases grow spend without much risk.",
+        "customers": 1871,
+        "share": 0.1818,
+        "revenue_share": 0.146,
+        "avg_spend": 3508.0,
+        "avg_txns": 60.5,
+        "avg_util": 0.023,
+        "avg_limit": 3525.0,
+        "avg_balance": 63.0,
+        "avg_income": 46354.0,
+        "avg_bank_income": 902.0,
+        "activation": 0.5836,
+        "delinquency": 0.0652,
+        "satisfaction": 3.16,
+        "avg_age": 46.2,
+        "tiers": {
+          "Blue": 1864,
+          "Silver": 7
+        },
+        "top_expense": "Bills"
+      },
+      {
+        "id": 2,
+        "name": "Budget customers",
+        "action": "Low income and small spend. Keep costs low: digital servicing, bill-pay rewards.",
+        "customers": 2308,
+        "share": 0.2242,
+        "revenue_share": 0.088,
+        "avg_spend": 1586.0,
+        "avg_txns": 35.8,
+        "avg_util": 0.303,
+        "avg_limit": 9258.0,
+        "avg_balance": 1445.0,
+        "avg_income": 14611.0,
+        "avg_bank_income": 569.0,
+        "activation": 0.6083,
+        "delinquency": 0.0641,
+        "satisfaction": 3.22,
+        "avg_age": 46.5,
+        "tiers": {
+          "Blue": 2182,
+          "Silver": 116,
+          "Gold": 9,
+          "Platinum": 1
+        },
+        "top_expense": "Bills"
+      }
+    ]
+  },
+  "upgrades": {
+    "rule": "Blue cardholders with income >= $68,075 and yearly spend >= $4,545 (the median Silver holder), no delinquent account, satisfaction 3+.",
+    "count": 1736,
+    "share_of_blue": 0.185,
+    "avg_spend": 7114.0,
+    "avg_income": 101749.0,
+    "fee_by_tier": {
+      "Blue": 291.0,
+      "Gold": 298.0,
+      "Platinum": 308.0,
+      "Silver": 292.0
+    },
+    "note": "Annual fees in this data are not tied to the card tier (Blue and Silver average almost the same), so the upgrade case rests on higher limits and spend, not on fees.",
+    "top": [
+      {
+        "client": 779422458,
+        "income": 233214,
+        "spend": 16339,
+        "util": 0.341,
+        "job": "Businessman",
+        "state": "FL",
+        "satisfaction": 5
+      },
+      {
+        "client": 719941533,
+        "income": 232729,
+        "spend": 16266,
+        "util": 0.316,
+        "job": "Businessman",
+        "state": "NY",
+        "satisfaction": 5
+      },
+      {
+        "client": 797641683,
+        "income": 232465,
+        "spend": 16256,
+        "util": 0.138,
+        "job": "Businessman",
+        "state": "NJ",
+        "satisfaction": 5
+      },
+      {
+        "client": 810040908,
+        "income": 231576,
+        "spend": 16220,
+        "util": 0.218,
+        "job": "Businessman",
+        "state": "CA",
+        "satisfaction": 5
+      },
+      {
+        "client": 789398733,
+        "income": 230464,
+        "spend": 16179,
+        "util": 0.148,
+        "job": "Businessman",
+        "state": "NY",
+        "satisfaction": 5
+      },
+      {
+        "client": 771292233,
+        "income": 225241,
+        "spend": 15867,
+        "util": 0.208,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 808045833,
+        "income": 224579,
+        "spend": 15860,
+        "util": 0.222,
+        "job": "Businessman",
+        "state": "CA",
+        "satisfaction": 5
+      },
+      {
+        "client": 770743983,
+        "income": 221345,
+        "spend": 15683,
+        "util": 0.1,
+        "job": "Businessman",
+        "state": "NJ",
+        "satisfaction": 5
+      },
+      {
+        "client": 911017231,
+        "income": 221178,
+        "spend": 15678,
+        "util": 0.259,
+        "job": "Businessman",
+        "state": "NY",
+        "satisfaction": 5
+      },
+      {
+        "client": 717214158,
+        "income": 214227,
+        "spend": 15475,
+        "util": 0.0,
+        "job": "Businessman",
+        "state": "NY",
+        "satisfaction": 5
+      },
+      {
+        "client": 735825258,
+        "income": 214011,
+        "spend": 15467,
+        "util": 0.371,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 824160333,
+        "income": 212592,
+        "spend": 15399,
+        "util": 0.062,
+        "job": "Businessman",
+        "state": "FL",
+        "satisfaction": 5
+      },
+      {
+        "client": 719805183,
+        "income": 211141,
+        "spend": 15352,
+        "util": 0.109,
+        "job": "Businessman",
+        "state": "NY",
+        "satisfaction": 5
+      },
+      {
+        "client": 715369008,
+        "income": 210347,
+        "spend": 15331,
+        "util": 0.0,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 720557883,
+        "income": 207814,
+        "spend": 15240,
+        "util": 0.261,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 779920533,
+        "income": 205724,
+        "spend": 15199,
+        "util": 0.665,
+        "job": "Businessman",
+        "state": "CA",
+        "satisfaction": 5
+      },
+      {
+        "client": 779140533,
+        "income": 205530,
+        "spend": 15195,
+        "util": 0.085,
+        "job": "Businessman",
+        "state": "FL",
+        "satisfaction": 5
+      },
+      {
+        "client": 770970558,
+        "income": 204727,
+        "spend": 15180,
+        "util": 0.166,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 819376683,
+        "income": 201395,
+        "spend": 15130,
+        "util": 0.071,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 766273533,
+        "income": 197574,
+        "spend": 15055,
+        "util": 0.101,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 789237333,
+        "income": 196532,
+        "spend": 15041,
+        "util": 0.079,
+        "job": "Businessman",
+        "state": "NJ",
+        "satisfaction": 5
+      },
+      {
+        "client": 717316008,
+        "income": 192767,
+        "spend": 14977,
+        "util": 0.0,
+        "job": "Businessman",
+        "state": "NY",
+        "satisfaction": 5
+      },
+      {
+        "client": 720971358,
+        "income": 186731,
+        "spend": 14838,
+        "util": 0.056,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 718316058,
+        "income": 186328,
+        "spend": 14826,
+        "util": 0.1,
+        "job": "Businessman",
+        "state": "TX",
+        "satisfaction": 5
+      },
+      {
+        "client": 720356133,
+        "income": 186219,
+        "spend": 14812,
+        "util": 0.059,
+        "job": "Businessman",
+        "state": "NY",
+        "satisfaction": 5
+      }
+    ]
+  },
+  "satisfaction": {
+    "mean": 3.19,
+    "dist": {
+      "1": 1203,
+      "2": 1812,
+      "3": 3090,
+      "4": 2154,
+      "5": 2034
+    },
+    "tests": [
+      {
+        "feature": "card_category",
+        "p": 0.0108,
+        "low": 2.72,
+        "high": 3.22
+      },
+      {
+        "feature": "job",
+        "p": 0.0273,
+        "low": 3.1,
+        "high": 3.23
+      },
+      {
+        "feature": "income_group",
+        "p": 0.749,
+        "low": 3.18,
+        "high": 3.21
+      },
+      {
+        "feature": "segment",
+        "p": 0.391,
+        "low": 3.16,
+        "high": 3.22
+      },
+      {
+        "feature": "payment_method",
+        "p": 0.00583,
+        "low": 3.12,
+        "high": 3.22
+      }
+    ]
+  },
+  "quality": {
+    "raw_rows": 10293,
+    "clean_rows": 10293,
+    "checks": [
+      {
+        "check": "Column names match across files",
+        "status": "fixed",
+        "detail": "cc_add.csv calls the transaction count 'Total_Trans_Ct', the main file calls it 'Total_Trans_Vol'. Renamed so week 53 lines up.",
+        "rows": 0
+      },
+      {
+        "check": "Trailing spaces in text",
+        "status": "fixed",
+        "detail": "Payment method values were stored as 'Swipe ', 'Chip ', 'Online ' (trailing space) which breaks filters and joins. Trimmed.",
+        "rows": 10293
+      },
+      {
+        "check": "Week 53 added from second file",
+        "status": "ok",
+        "detail": "cc_add.csv / cust_add.csv add week 53 (starts 31 Dec 2023). Appended after the column fix, so the year has 53 weekly statements.",
+        "rows": 185
+      },
+      {
+        "check": "One row per client",
+        "status": "ok",
+        "detail": "Every client appears in exactly one week (snapshot data, not a transaction log). So 'customers per week' = new statements that week, not active customers.",
+        "rows": 0
+      },
+      {
+        "check": "Utilisation = balance / limit",
+        "status": "ok",
+        "detail": "Recomputed utilisation from balance and limit; 0 rows differ by more than 2 points.",
+        "rows": 0
+      },
+      {
+        "check": "Revenue definition",
+        "status": "info",
+        "detail": "Revenue = annual fees + transaction amount + interest earned (same definition as the original Power BI report). 'Bank income' = annual fees + interest only, shown separately because transaction amount is customer spend, not bank income.",
+        "rows": 0
+      },
+      {
+        "check": "Spelling",
+        "status": "fixed",
+        "detail": "'Selfemployeed' renamed to 'Self-employed'.",
+        "rows": 2628
+      },
+      {
+        "check": "Zipcode usable for maps",
+        "status": "flagged",
+        "detail": "98% of customers share zipcode 91750, so zipcode carries no location information. State is used for geography instead.",
+        "rows": 0
+      },
+      {
+        "check": "Unknown categories",
+        "status": "flagged",
+        "detail": "Education 'Unknown' 1547, marital status 'Unknown' 765. Kept as their own group, not imputed.",
+        "rows": 2312
+      },
+      {
+        "check": "Very low incomes",
+        "status": "flagged",
+        "detail": "117 customers report yearly income under $5,000 while holding cards. Kept, excluded from income-per-limit ratios.",
+        "rows": 117
+      },
+      {
+        "check": "Every card has a customer",
+        "status": "ok",
+        "detail": "10293 clients matched; 0 cards without customer, 0 customers without card.",
+        "rows": 0
+      },
+      {
+        "check": "Missing values",
+        "status": "ok",
+        "detail": "0 empty cells in total.",
+        "rows": 0
+      },
+      {
+        "check": "Loaded into PostgreSQL",
+        "status": "ok",
+        "detail": "10293 joined rows in cardlens.fact_card x dim_customer.",
+        "rows": 10293
+      }
+    ]
+  }
+}
