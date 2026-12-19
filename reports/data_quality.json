@@ -1,0 +1,84 @@
+{
+  "raw_rows": 10293,
+  "clean_rows": 10293,
+  "checks": [
+    {
+      "check": "Column names match across files",
+      "status": "fixed",
+      "detail": "cc_add.csv calls the transaction count 'Total_Trans_Ct', the main file calls it 'Total_Trans_Vol'. Renamed so week 53 lines up.",
+      "rows": 0
+    },
+    {
+      "check": "Trailing spaces in text",
+      "status": "fixed",
+      "detail": "Payment method values were stored as 'Swipe ', 'Chip ', 'Online ' (trailing space) which breaks filters and joins. Trimmed.",
+      "rows": 10293
+    },
+    {
+      "check": "Week 53 added from second file",
+      "status": "ok",
+      "detail": "cc_add.csv / cust_add.csv add week 53 (starts 31 Dec 2023). Appended after the column fix, so the year has 53 weekly statements.",
+      "rows": 185
+    },
+    {
+      "check": "One row per client",
+      "status": "ok",
+      "detail": "Every client appears in exactly one week (snapshot data, not a transaction log). So 'customers per week' = new statements that week, not active customers.",
+      "rows": 0
+    },
+    {
+      "check": "Utilisation = balance / limit",
+      "status": "ok",
+      "detail": "Recomputed utilisation from balance and limit; 0 rows differ by more than 2 points.",
+      "rows": 0
+    },
+    {
+      "check": "Revenue definition",
+      "status": "info",
+      "detail": "Revenue = annual fees + transaction amount + interest earned (same definition as the original Power BI report). 'Bank income' = annual fees + interest only, shown separately because transaction amount is customer spend, not bank income.",
+      "rows": 0
+    },
+    {
+      "check": "Spelling",
+      "status": "fixed",
+      "detail": "'Selfemployeed' renamed to 'Self-employed'.",
+      "rows": 2628
+    },
+    {
+      "check": "Zipcode usable for maps",
+      "status": "flagged",
+      "detail": "98% of customers share zipcode 91750, so zipcode carries no location information. State is used for geography instead.",
+      "rows": 0
+    },
+    {
+      "check": "Unknown categories",
+      "status": "flagged",
+      "detail": "Education 'Unknown' 1547, marital status 'Unknown' 765. Kept as their own group, not imputed.",
+      "rows": 2312
+    },
+    {
+      "check": "Very low incomes",
+      "status": "flagged",
+      "detail": "117 customers report yearly income under $5,000 while holding cards. Kept, excluded from income-per-limit ratios.",
+      "rows": 117
+    },
+    {
+      "check": "Every card has a customer",
+      "status": "ok",
+      "detail": "10293 clients matched; 0 cards without customer, 0 customers without card.",
+      "rows": 0
+    },
+    {
+      "check": "Missing values",
+      "status": "ok",
+      "detail": "0 empty cells in total.",
+      "rows": 0
+    },
+    {
+      "check": "Loaded into PostgreSQL",
+      "status": "ok",
+      "detail": "10293 joined rows in cardlens.fact_card x dim_customer.",
+      "rows": 10293
+    }
+  ]
+}
