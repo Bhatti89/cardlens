@@ -63,8 +63,20 @@ flowchart LR
 
 Python · pandas · SQL · PostgreSQL (star schema) · statistics (hypothesis tests, clustering) · Power BI (DAX) · React
 
-## Source code
+## What's in this repository
 
-The code lives in a private repository. If you are hiring and want to see it, email me and I will walk you through the code on a call.
+The data work behind the dashboards: the ETL and its quality checks, the SQL views, the analysis and the DAX measures.
+
+| File | What it does |
+| --- | --- |
+| `pipeline/etl.py` | Raw CSVs to validated, typed tables in PostgreSQL; every failed check is logged to `reports/data_quality.json` |
+| `sql/views.sql` | The views the analysis and the dashboards read |
+| `analysis/analyze.py` | Statistics, segmentation, risk checks and the upgrade list, written to `reports/insights.json` |
+| `powerbi/measures.dax` | The DAX measures behind the Power BI report |
+| `reports/` | The data quality results and insights, as generated |
+
+Not in this repo: the raw data, the Power BI project file and the React dashboard. If you're hiring and want to see the rest, email me (the address is on my profile) and I'll walk you through the whole system on a call.
+
+The code is here to read and review, not to reuse. See [LICENSE](LICENSE).
 
 © 2026 Wasil Nadeem. All rights reserved.
